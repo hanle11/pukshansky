@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hanle11.github.io/pukshansky/sitemap.xml
