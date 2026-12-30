@@ -6,20 +6,20 @@ const lea=n('lea',p('leadaughter',[['Lea','Shubin~'],'1949 to now','+ Mikhail Sh
 const family=n('david-and-hana',p('dh',[['David and Hana','Pukshansky'],'died 1930 to 1939'],[
  n('fruma',p('fruma',[['Fruma','Kvaktun~'],'+ Haim','Kvaktun'],[
   n('roza-fruma',p('roza',[['Roza','Kvaktun~'],'+ Pasov'],[n('roma',p('roma',[['Roma','Pasov']],[leaf('2 children','(names not','recorded)')])),p('dora',[['Dora','Pasov~']],[leaf('1 son','(name not','recorded)')])])),
-  n('salomon',p('salomon',[['Salomon','Kvaktun'],'+ Mira','Shaikevich,','then Nusya'],[p('marik',[['Marik','Kvaktun']]),n('nella',p('nella',[['Nella','Kvaktun~']],[leaf('Children','(names not','recorded)')])),p('rima',[['Rima','Kvaktun~'],'+ Misha','Rybakov'],[n('olga',leaf(['Olga','Rybakov~'])),p('orit',[['Orit Kogan','Ribakov~']],[leaf('2 children','(names not','recorded)')])])])),
-  n('fanya',p('fanya',[['Fanya','Kvaktun~']],[p('marina',['Marina','+ Eliya'],[leaf(['Irina','Kvaktun~']),leaf('Yaakov')]),leaf('Eliya'),p('galina',[['Galina','Libenson~']],[p('katerina',[['Katerina','Ilina Khaitov~']],[leaf('1 daughter','(name not','recorded)')])])]))
+  n('salomon',p('salomon',[['Salomon','Kvaktun'],'+ Mira','Shaikevich,','then Nusya'],[p('marik',[['Marik','Kvaktun']]),n('nella',p('nella',[['Nella','Kvaktun~']],[leaf('Children','(names not','recorded)')])),n('rima',p('rima',[['Rima','Kvaktun~'],'+ Misha','Rybakov'],[n('olga',leaf(['Olga','Rybakov~'])),p('orit',[['Orit Kogan','Ribakov~']],[leaf('2 children','(names not','recorded)')])]))])),
+  n('fanya',p('fanya',[['Fanya','Kvaktun~']],[p('marina',['Marina','+ Eliya'],[leaf(['Irina','Kvaktun~']),leaf('Yaakov')]),leaf('Eliya'),n('galina',p('galina',[['Galina','Libenson~']],[p('katerina',[['Katerina','Ilina Khaitov~']],[leaf('1 daughter','(name not','recorded)')])]))]))
  ])),
- n('berta',p('berta',[['Berta','Pukshansky~'],'+ husband,','name unknown'])),
- n('efraim',p('efraim',[['Efraim','Pukshansky'],'+ Genia','Pukshansky~'],[
-  n('sonia',leaf(['Sonia','Pukshansky~'])),n('moshe-pukshansky',leaf(['Moshe','Pukshansky'])),
-  n('boris-pukshansky',p('boris',[['Boris','Pukshansky'],'+ Sara','Sheikhet'],[n('mikhail',p('mikhail',[['Mikhail','Pukshansky']],[leaf(['Alexander','Pukshansky']),leaf(['Anna','Pukshansky~'])]))])),
-  n('yaakov-pukshansky',p('yaakov',[['Yaakov','Pukshansky']],[leaf(['Genye','Pukshansky~'])]))
+ n('berta',p('berta',[['Berta','Pukshansky~'],'died after the war','+ husband,','name unknown'])),
+ n('efraim',p('efraim',[['Efraim','Pukshansky'],'1884 to 1942','+ Genia','Pukshansky~'],[
+  n('sonia',leaf(['Sonia','Pukshansky~'],'1920 to 1942')),n('moshe-pukshansky',leaf(['Moshe','Pukshansky'],'c. 1921 to 1941')),
+  n('boris-pukshansky',p('boris',[['Boris','Pukshansky'],'1924 to 2007','+ Sara','Sheikhet'],[n('mikhail',p('mikhail',[['Mikhail','Pukshansky'],'born 1952'],[leaf(['Alexander','Pukshansky'],'born 1982'),leaf(['Anna','Pukshansky~'],'born 1990')]))])),
+  n('yaakov-pukshansky',p('yaakov',[['Yaakov','Pukshansky'],'born c. 1929'],[leaf(['Genye','Pukshansky~'])]))
  ])),
- n('rachel',p('rachel',[['Rachel','Shalit~'],'+ Moshe','Shalit'],[n('mulya',leaf(['Mulya','Shalit'],'(stepson)')),n('pila',leaf(['Pila','Shalit~'],'(stepdaughter)'))])),
- n('zusya',p('zusya',[['Zusya','Pukshansky'],'+ Gitl','Prupis'],[
+ n('rachel',p('rachel',[['Rachel','Shalit~'],'+ Moshe','Shalit'],[n('mulya',leaf(['Mulya','Shalit'],'(stepson)','died in the war')),n('pila',leaf(['Pila','Shalit~'],'(stepdaughter)'))])),
+ n('zusya',p('zusya',[['Zusya','Pukshansky'],'died 1941','+ Gitl','Prupis'],[
   n('roza-zusya',p('rozaz',[['Roza','Pukshansky~'],'killed 1941'],[n('roza-baby',leaf('Baby','killed 1941'))])),
   n('tema',p('tema',[['Tema','Pukshansky~']],[p('galya',['Galya'],[p('annak',[['Anna','Kolomeytseva']],[leaf('2 children','(names not','recorded)')])])])),
-  n('iser',p('iser',[['Iser','Pukshansky'],'(Yissachar)'],[n('leonid',p('leonid',[['Leonid','Pukshansky']])),n('sasha',p('sasha',[['Sasha','Pukshansky']]))]))
+  n('iser',p('iser',[['Iser','Pukshansky'],'(Yissachar)','born 1924'],[n('leonid',p('leonid',[['Leonid','Pukshansky']])),n('sasha',p('sasha',[['Sasha','Pukshansky']]))]))
  ])),
  n('leah',p('leah',[['Leah','Epshtein~'],'1896 to 1941','+ Mendel','Epshtein'],[
   n('boris-epshtein',leaf(['Boris','Epshtein'],'1921 to 1942')),n('yitzhak',leaf(['Yitzhak','Epshtein'],'1927 to 1941')),n('david-epshtein',leaf(['David','Epshtein'],'1937 to 1941')),
@@ -27,7 +27,7 @@ const family=n('david-and-hana',p('dh',[['David and Hana','Pukshansky'],'died 19
  ])),
  n('shifra',p('shifra',[['Shifra','Tsyvin~'],'c. 1892 to 1969','+ Shokhor','Tsyvin'],[n('kuna',p('kuna',[['Kuna','Epshtein~'],'1928 to 1986','+ Zalman','Epshtein']))]))
 ]));
-const FACES={dora:['dora'],leonid:['leonid'],sasha:['sasha'],marik:['marik'],rima:['rima'],dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra','shokhor'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
+const FACES={galina:['galina'],dora:['dora'],leonid:['leonid'],sasha:['sasha'],marik:['marik'],rima:['rima'],dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra','shokhor'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
 const BY_PAGE={'boris-epshtein.html':['boris'],'yitzhak.html':['yitzhak'],'david-epshtein.html':['dodik'],'berta.html':['berta'],'nella.html':['nella'],'roza-fruma.html':['rozaf'],'salomon.html':['salomon'],'fanya.html':['fanya'],'mulya.html':['mulya'],'boris-pukshansky.html':['borisp'],'roma.html':['roma'],'iser.html':['iser'],'sonia.html':['sonia'],'tema.html':['tema'],'yaakov-pukshansky.html':['yaakov']};
 const facesOf=d=>FACES[d.id]||BY_PAGE[d.href]||[];
 const F=44,W=112,S=122,box=document.getElementById('treebox');
@@ -70,7 +70,7 @@ function render(){
   if(!f.length&&!/^(\d|Children)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="face-${name}.jpg?v=06fbb8c4" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="face-${name}.jpg?v=b5062172" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node.id,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
