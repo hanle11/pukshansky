@@ -27,7 +27,7 @@ const family=n('david-and-hana',p('dh',['David and Hana','Pukshansky','died 1930
  ])),
  n('shifra',p('shifra',['Shifra','c. 1892 to 1969','+ Shokhor Tsyvin,','son of Afroim'],[n('kuna',p('kuna',['Kuna','1928 to 1986','+ Zalman']))]))
 ]));
-const FACES={dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra'],rozaz:['roza'],leadaughter:['lea']};
+const FACES={dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
 const BY_PAGE={'boris-epshtein.html':['boris'],'yitzhak.html':['yitzhak'],'david-epshtein.html':['dodik']};
 const facesOf=d=>FACES[d.id]||BY_PAGE[d.href]||[];
 const F=44,W=112,S=122,box=document.getElementById('treebox');
@@ -68,7 +68,7 @@ function render(){
   const f=facesOf(node);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="face-${name}.jpg" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#999"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="face-${name}.jpg?v=216a2acd" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#999"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=(SP[node.id]||{})[j],href=sp?sp+'.html':node.href,blue=href&&(sp||!j);
