@@ -6,20 +6,20 @@ const lea=n('lea',p('leadaughter',[['לאה','שובין'],'1949 – היום','
 const family=n('david-and-hana',p('dh',[['דוד וחנה','פוקשנסקי'],'נפטרו 1930–1939'],[
  n('fruma',p('fruma',[['פרומה','קווקטון'],'+ חיים','קווקטון'],[
   n('roza-fruma',p('roza',[['רוזה','קווקטון'],'+ פאסוב'],[n('roma',p('roma',[['רומה','פאסוב']],[leaf('2 ילדים','(השמות לא','נרשמו)')])),p('dora',[['דורה','פאסוב']],[leaf('בן אחד','(השם לא','נרשמו)')])])),
-  n('salomon',p('salomon',[['סלומון','קווקטון'],'+ מירה','שייקביץ׳,','ואז נוסיה'],[p('marik',[['מריק','קווקטון']]),n('nella',p('nella',[['נלה','קווקטון']],[leaf('ילדים','(השמות לא','נרשמו)')])),p('rima',[['רימה','קווקטון'],'+ מישה','ריבקוב'],[n('olga',leaf(['אולגה','ריבקוב'])),p('orit',[['אורית קוגן','ריבקוב']],[leaf('2 ילדים','(השמות לא','נרשמו)')])])])),
-  n('fanya',p('fanya',[['פניה','קווקטון']],[p('marina',['מרינה','+ אליה'],[leaf(['אירינה','קווקטון']),leaf('יעקב')]),leaf('אליה'),p('galina',[['גלינה','ליבנזון']],[p('katerina',[['קטרינה','אילינה חאיטוב']],[leaf('בת אחת','(השם לא','נרשמו)')])])]))
+  n('salomon',p('salomon',[['סלומון','קווקטון'],'+ מירה','שייקביץ׳,','ואז נוסיה'],[p('marik',[['מריק','קווקטון']]),n('nella',p('nella',[['נלה','קווקטון']],[leaf('ילדים','(השמות לא','נרשמו)')])),n('rima',p('rima',[['רימה','קווקטון'],'+ מישה','ריבקוב'],[n('olga',leaf(['אולגה','ריבקוב'])),p('orit',[['אורית קוגן','ריבקוב']],[leaf('2 ילדים','(השמות לא','נרשמו)')])]))])),
+  n('fanya',p('fanya',[['פניה','קווקטון']],[p('marina',['מרינה','+ אליה'],[leaf(['אירינה','קווקטון']),leaf('יעקב')]),leaf('אליה'),n('galina',p('galina',[['גלינה','ליבנזון']],[p('katerina',[['קטרינה','אילינה חאיטוב']],[leaf('בת אחת','(השם לא','נרשמו)')])]))]))
  ])),
- n('berta',p('berta',[['ברטה','פוקשנסקי'],'+ בעל,','שמו לא ידוע'])),
- n('efraim',p('efraim',[['אפרים','פוקשנסקי'],'+ גניה','פוקשנסקי'],[
-  n('sonia',leaf(['סוניה','פוקשנסקי'])),n('moshe-pukshansky',leaf(['משה','פוקשנסקי'])),
-  n('boris-pukshansky',p('boris',[['בוריס','פוקשנסקי'],'+ שרה','שייחט'],[n('mikhail',p('mikhail',[['מיכאיל','פוקשנסקי']],[leaf(['אלכסנדר','פוקשנסקי']),leaf(['אנה','פוקשנסקי'])]))])),
-  n('yaakov-pukshansky',p('yaakov',[['יעקב','פוקשנסקי']],[leaf(['גניה','פוקשנסקי'])]))
+ n('berta',p('berta',[['ברטה','פוקשנסקי'],'נפטרה אחרי המלחמה','+ בעל,','שמו לא ידוע'])),
+ n('efraim',p('efraim',[['אפרים','פוקשנסקי'],'1884 to 1942','+ גניה','פוקשנסקי'],[
+  n('sonia',leaf(['סוניה','פוקשנסקי'],'1920 to 1942')),n('moshe-pukshansky',leaf(['משה','פוקשנסקי'],'c. 1921 to 1941')),
+  n('boris-pukshansky',p('boris',[['בוריס','פוקשנסקי'],'1924 to 2007','+ שרה','שייחט'],[n('mikhail',p('mikhail',[['מיכאיל','פוקשנסקי'],'נולד 1952'],[leaf(['אלכסנדר','פוקשנסקי'],'נולד 1982'),leaf(['אנה','פוקשנסקי'],'נולדה 1990')]))])),
+  n('yaakov-pukshansky',p('yaakov',[['יעקב','פוקשנסקי'],'נולד בערך 1929'],[leaf(['גניה','פוקשנסקי'])]))
  ])),
- n('rachel',p('rachel',[['רחל','שליט'],'+ משה','שליט'],[n('mulya',leaf(['מוליה','שליט'],'(בן חורג)')),n('pila',leaf(['פילה','שליט'],'(בת חורגת)'))])),
- n('zusya',p('zusya',[['זוסיא','פוקשנסקי'],'+ גיטל','פרופיס'],[
+ n('rachel',p('rachel',[['רחל','שליט'],'+ משה','שליט'],[n('mulya',leaf(['מוליה','שליט'],'(בן חורג)','נהרג במלחמה')),n('pila',leaf(['פילה','שליט'],'(בת חורגת)'))])),
+ n('zusya',p('zusya',[['זוסיא','פוקשנסקי'],'נפטר 1941','+ גיטל','פרופיס'],[
   n('roza-zusya',p('rozaz',[['רוזה','פוקשנסקי'],'נרצחו ב-1941'],[n('roza-baby',leaf('תינוק','נרצחו ב-1941'))])),
   n('tema',p('tema',[['תמה','פוקשנסקי']],[p('galya',['גליה'],[p('annak',[['אנה','קולומייצבה']],[leaf('2 ילדים','(השמות לא','נרשמו)')])])])),
-  n('iser',p('iser',[['איסר','פוקשנסקי'],'(יששכר)'],[n('leonid',p('leonid',[['ליאוניד','פוקשנסקי']])),n('sasha',p('sasha',[['סשה','פוקשנסקי']]))]))
+  n('iser',p('iser',[['איסר','פוקשנסקי'],'(יששכר)','נולד 1924'],[n('leonid',p('leonid',[['ליאוניד','פוקשנסקי']])),n('sasha',p('sasha',[['סשה','פוקשנסקי']]))]))
  ])),
  n('leah',p('leah',[['לאה','אפשטיין'],'1896–1941','+ מנדל','אפשטיין'],[
   n('boris-epshtein',leaf(['בוריס','אפשטיין'],'1921–1942')),n('yitzhak',leaf(['יצחק','אפשטיין'],'1927–1941')),n('david-epshtein',leaf(['דוד','אפשטיין'],'1937–1941')),
@@ -27,7 +27,7 @@ const family=n('david-and-hana',p('dh',[['דוד וחנה','פוקשנסקי'],'
  ])),
  n('shifra',p('shifra',[['שפרה','ציבין'],'בערך 1892–1969','+ שוחור','ציבין'],[n('kuna',p('kuna',[['קונה','אפשטיין'],'1928–1986','+ זלמן','אפשטיין']))]))
 ]));
-const FACES={dora:['dora'],leonid:['leonid'],sasha:['sasha'],marik:['marik'],rima:['rima'],dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra','shokhor'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
+const FACES={galina:['galina'],dora:['dora'],leonid:['leonid'],sasha:['sasha'],marik:['marik'],rima:['rima'],dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra','shokhor'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
 const BY_PAGE={'boris-epshtein.html':['boris'],'yitzhak.html':['yitzhak'],'david-epshtein.html':['dodik'],'berta.html':['berta'],'nella.html':['nella'],'roza-fruma.html':['rozaf'],'salomon.html':['salomon'],'fanya.html':['fanya'],'mulya.html':['mulya'],'boris-pukshansky.html':['borisp'],'roma.html':['roma'],'iser.html':['iser'],'sonia.html':['sonia'],'tema.html':['tema'],'yaakov-pukshansky.html':['yaakov']};
 const facesOf=d=>FACES[d.id]||BY_PAGE[d.href]||[];
 const F=44,W=112,S=122,box=document.getElementById('treebox');
@@ -70,7 +70,7 @@ function render(){
   if(!f.length&&!/^(\d|ילדים)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../face-${name}.jpg?v=06fbb8c4" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../face-${name}.jpg?v=b5062172" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node.id,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
