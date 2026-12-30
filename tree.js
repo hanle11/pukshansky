@@ -65,10 +65,26 @@ function render(){
  }
  box.innerHTML=s+'</svg>';
 }
+// Everything under a button: how many boxes, and which buttons would open them.
+function below(key){
+ const keys=new Set();let count=0;
+ const visit=d=>{
+  if(d.id==='zalman'||d.id==='kuna'){
+   if(!keys.has('lea')){keys.add('lea');count++;visit(lea);}return;}
+  if(d.kids.length)keys.add(keyOf(d));
+  d.kids.forEach(k=>{count++;visit(k);});
+ };
+ const starts=[];
+ const find=d=>{if(keyOf(d)===key)starts.push(d);d.kids.forEach(find);};
+ find(family);find(lea);
+ if(key==='lea'){count=1;keys.add('lea');visit(lea);}else starts.forEach(visit);
+ return{count,keys};
+}
 function flip(key){
  const anchor=()=>box.querySelector(`[data-key="${key}"]`);
  const before=anchor()?anchor().getBoundingClientRect().left:null;
- open.has(key)?open.delete(key):open.add(key);render();
+ if(open.has(key))open.delete(key);else{open.add(key);const b=below(key);if(b.count<10)b.keys.forEach(k=>open.add(k));}
+ render();
  if(anchor()&&before!==null){box.scrollLeft+=anchor().getBoundingClientRect().left-before;anchor().focus({preventScroll:true});}
 }
 box.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b)flip(b.dataset.key);});
