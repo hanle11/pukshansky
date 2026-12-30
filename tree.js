@@ -27,7 +27,10 @@ const family=n('david-and-hana',p('dh',['David and Hana','Pukshansky','died 1930
  ])),
  n('shifra',p('shifra',['Shifra','c. 1892 to 1969','+ Shokhor Tsyvin,','son of Afroim'],[n('kuna',p('kuna',['Kuna','1928 to 1986','+ Zalman']))]))
 ]));
-const W=112,S=122,box=document.getElementById('treebox');
+const FACES={dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],rozaz:['roza'],leadaughter:['lea']};
+const BY_PAGE={'boris-epshtein.html':['boris'],'yitzhak.html':['yitzhak'],'david-epshtein.html':['dodik']};
+const facesOf=d=>FACES[d.id]||BY_PAGE[d.href]||[];
+const F=44,W=112,S=122,box=document.getElementById('treebox');
 const open=new Set(['dh']);
 const keyOf=d=>(d.id==='zalman'||d.id==='kuna')?'lea':(d.id==='leah'||d.id==='shifra')?'couple':d.id;
 const shownKids=d=>open.has(keyOf(d))?d.kids:[];
@@ -39,10 +42,10 @@ const button=(key,label,cx,y)=>`<g class="btn" role="button" tabindex="0" aria-l
 let rootX=0;
 function render(){
  const offset=16;
- const rowY=d=>offset+(d===0?0:d===1?128:280+(d-2)*130);
+ const rowY=d=>offset+(d===0?0:d===1?128+F:280+2*F+(d-2)*(130+F));
  const boxes=[],lines=[];let bottom=0;
  function walk(node,left,depth){
-  const span=widthOf(node),w=depth===0?170:W,h=depth===1?118:98,cx=left+(span+padOf(node))/2,y=rowY(depth);
+  const span=widthOf(node),w=depth===0?170:W,h=(depth===1?118:98)+F,cx=left+(span+padOf(node))/2,y=rowY(depth);
   boxes.push({node,x:cx-w/2,y,w,h});bottom=Math.max(bottom,y+h);
   let at=left+padOf(node);
   const c=shownKids(node).map(k=>{const r=walk(k,at,depth+1);at+=widthOf(k);return r;});
@@ -53,14 +56,26 @@ function render(){
  }
  rootX=walk(family,16,0);
  const z=boxes.find(b=>b.node.id==='zalman'),k=boxes.find(b=>b.node.id==='kuna');
- if(z&&k){const from=z.x+z.w,mid=(from+k.x)/2,level=z.y+40;
+ if(z&&k){const from=z.x+z.w,mid=(from+k.x)/2,level=z.y+40+F;
   lines.push(`M${from} ${level}H${k.x}`);
   if(open.has('lea')){lines.push(`M${mid} ${level}V${rowY(3)}`);walk(lea,mid-widthOf(lea)/2,3);}}
  const right=Math.max(...boxes.map(b=>b.x+b.w));
  const width=Math.max(widthOf(family)+32,right+16),height=bottom+16;
  let s=`<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="display:block;margin:auto;max-width:none" font-size="11" text-anchor="middle"><path d="${lines.join('')}" fill="none" stroke="#999" stroke-width="1.25"/>`;
+ const SP={fruma:{1:'haim',2:'haim'},roza:{1:'pasov'},salomon:{1:'mira',2:'nusya'},berta:{1:'berta-husband',2:'berta-husband'},efraim:{1:'genia'},boris:{1:'sara',2:'sara'},rachel:{1:'moshe-shalit',2:'moshe-shalit'},zusya:{1:'gitl',2:'gitl'},leah:{2:'mendel',3:'mendel'},zalman:{2:'kuna'},shifra:{2:'shokhor',3:'shokhor'},kuna:{2:'zalman'}};
  for(const {node,x,y,w,h} of boxes){
-  s+=link(node.href,`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff" stroke="#999"/>`+node.lines.map((t,j)=>text(x+w/2,y+18+j*15,t,j?11:12,j?400:600,j?'#666':(node.href?'#1a5a96':'#222')).replace('<text',!j&&node.href?'<text text-decoration="underline"':'<text')).join(''));
+  s+=link(node.href,`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff" stroke="#999"/>`);
+  const f=facesOf(node);
+  f.forEach((name,i)=>{
+   const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="face-${name}.jpg" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#999"/>`);
+  });
+  node.lines.forEach((l,j)=>{
+   const sp=(SP[node.id]||{})[j],href=sp?sp+'.html':node.href,blue=href&&(sp||!j);
+   let el=text(x+w/2,y+18+F+j*15,l,j?11:12,j?400:600,blue?'#1a5a96':j?'#666':'#222');
+   if(blue)el=el.replace('<text','<text text-decoration="underline"');
+   s+=link(href,el);
+  });
   if(node.id!=='dh'&&(node.kids.length||node.id==='zalman'||node.id==='kuna'))s+=button(keyOf(node),open.has(keyOf(node))?'Collapse':'Expand',x+w/2,y+h-26);
  }
  box.innerHTML=s+'</svg>';
