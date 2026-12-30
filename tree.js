@@ -12,7 +12,7 @@ const family=n('david-and-hana',p('dh',[['David and Hana','Pukshansky'],'died 19
  n('berta',p('berta',[['Berta','Pukshansky~'],'+ husband,','name unknown'])),
  n('efraim',p('efraim',[['Efraim','Pukshansky'],'+ Genia','Pukshansky~'],[
   n('sonia',leaf(['Sonia','Pukshansky~'])),n('moshe-pukshansky',leaf(['Moshe','Pukshansky'])),
-  n('boris-pukshansky',p('boris',[['Boris','Pukshansky'],'+ Sara','Sheikhet'],[p('mikhail',[['Mikhail','Pukshansky']],[leaf(['Alexander','Pukshansky']),leaf(['Anna','Pukshansky~'])])])),
+  n('boris-pukshansky',p('boris',[['Boris','Pukshansky'],'+ Sara','Sheikhet'],[n('mikhail',p('mikhail',[['Mikhail','Pukshansky']],[leaf(['Alexander','Pukshansky']),leaf(['Anna','Pukshansky~'])]))])),
   n('yaakov-pukshansky',p('yaakov',[['Yaakov','Pukshansky']],[leaf(['Genye','Pukshansky~'])]))
  ])),
  n('rachel',p('rachel',[['Rachel','Shalit~'],'+ Moshe','Shalit'],[n('mulya',leaf(['Mulya','Shalit'],'(stepson)')),n('pila',leaf(['Pila','Shalit~'],'(stepdaughter)'))])),
@@ -70,7 +70,7 @@ function render(){
   if(!f.length&&!/^(\d|Children)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="face-${name}.jpg?v=14d13464" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="face-${name}.jpg?v=06fbb8c4" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node.id,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
