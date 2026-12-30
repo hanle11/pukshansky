@@ -38,7 +38,16 @@ tbody td:first-child{font-weight:600;color:#2546c7;min-width:130px}
 .people button.toggle{border:1px solid #2546c7;border-radius:50%;background:#fff;color:#2546c7;font:600 17px/1 Inter,system-ui,sans-serif;padding:0;cursor:pointer}
 .spellings{font-size:14px;color:#5d606b;margin-top:24px}
 footer{margin-top:72px;background:#17181c;color:#c5c7d0;font-size:14px}footer .wrap{padding-top:28px;padding-bottom:28px}footer a{color:#fff}
-nav .lang{border:1px solid #c9cac4;border-radius:999px;padding:7px 16px}
 html[lang=he] body,html[lang=he] h1,html[lang=he] h2,html[lang=he] h3,html[lang=he] .brand,html[lang=he] .tree{font-family:Heebo,Inter,system-ui,sans-serif;letter-spacing:0}
 html[lang=he] .tree svg text{direction:rtl}
-nav .lang+.lang{margin-inline-start:-20px}
+.facts{margin:20px 0;border:1px solid #e4e4df;border-radius:14px;background:#fff;padding:6px 18px;font-size:15px;line-height:1.5}
+.facts div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #eeeee9}
+.facts div:first-child{border-top:0}.facts dt{color:#5d606b}.facts dd{margin:0;overflow-wrap:anywhere}
+.langs{position:relative;flex:none;margin-inline-start:12px}
+.langs summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:4px;border:1px solid #c9cac4;border-radius:999px;padding:8px 10px;background:#fff}
+.langs summary::-webkit-details-marker{display:none}.langs summary::after{content:"\25BE";font-size:11px;line-height:1;color:#5d606b}
+.langs svg{display:block;border-radius:2px;box-shadow:0 0 0 1px #0002}
+.langs div{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:20;background:#fff;border:1px solid #e4e4df;border-radius:12px;box-shadow:0 8px 24px #0002;padding:6px;min-width:150px}
+.langs div a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 12px;border-radius:8px;color:#17181c;text-decoration:none;white-space:nowrap;font:500 15px Inter,Heebo,system-ui,sans-serif}
+.langs div a:hover{background:#f1f2f8}
+@media (max-width:700px){header .wrap{position:relative}header .wrap .brand{max-width:calc(100% - 76px)}header .wrap .langs{position:absolute;top:10px;inset-inline-end:16px;margin:0}header .wrap nav{width:100%}}
