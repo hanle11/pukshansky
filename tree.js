@@ -27,7 +27,7 @@ const family=n('david-and-hana',p('dh',['David and Hana','Pukshansky','died 1930
  ])),
  n('shifra',p('shifra',['Shifra','c. 1892 to 1969','+ Shokhor Tsyvin,','son of Afroim'],[n('kuna',p('kuna',['Kuna','1928 to 1986','+ Zalman']))]))
 ]));
-const FACES={dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],rozaz:['roza'],leadaughter:['lea']};
+const FACES={dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra'],rozaz:['roza'],leadaughter:['lea']};
 const BY_PAGE={'boris-epshtein.html':['boris'],'yitzhak.html':['yitzhak'],'david-epshtein.html':['dodik']};
 const facesOf=d=>FACES[d.id]||BY_PAGE[d.href]||[];
 const F=44,W=112,S=122,box=document.getElementById('treebox');
