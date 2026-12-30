@@ -51,3 +51,5 @@ html[lang=he] .tree svg text{direction:rtl}
 .langs div a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 12px;border-radius:8px;color:#17181c;text-decoration:none;white-space:nowrap;font:500 15px Inter,Heebo,system-ui,sans-serif}
 .langs div a:hover{background:#f1f2f8}
 @media (max-width:700px){header .wrap{position:relative}header .wrap .brand{max-width:calc(100% - 76px)}header .wrap .langs{position:absolute;top:10px;inset-inline-end:16px;margin:0}header .wrap nav{width:100%}}
+.hero .lead.pair a{display:flex;gap:12px}.hero .lead.pair img{flex:1;min-width:0;width:50%;height:auto;aspect-ratio:7/10;object-fit:cover}
+bdi{white-space:nowrap}
