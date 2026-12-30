@@ -1,31 +1,31 @@
 (function(){
-const p=(id,lines,kids=[])=>({id,lines,kids});
+const p=(id,lines,kids=[])=>({id,names:Array.isArray(lines[0])?lines[0].length:1,lines:lines.flat().map(l=>l.replace('~','')),kids});
 const leaf=(...lines)=>p('',lines);
 const n=(href,node)=>(node.href=href+'.html',node);
-const lea=n('lea',p('leadaughter',['Lea (Liliya)','Shubin','+ Mikhail Shubin'],[n('hani',p('hana',['Hana Kuna','Shubin'],[leaf('2 children','(names not','recorded)')]))]));
-const family=n('david-and-hana',p('dh',['David and Hana','Pukshansky','died 1930 to 1939'],[
- n('fruma',p('fruma',['Fruma','+ Haim','Kvaktun'],[
-  n('roza-fruma',p('roza',['Roza','+ Pasov'],[p('roma',['Roma'],[leaf('2 children','(names not','recorded)')]),p('dora',['Dora'],[leaf('1 son','(name not','recorded)')])])),
-  n('salomon',p('salomon',['Salomon','+ Mira,','then Nusya'],[leaf('Marik'),p('nella',['Nella'],[leaf('Children','(names not','recorded)')]),p('rima',['Rima','+ Misha','Rybakov'],[n('olga',leaf('Olga')),p('orit',['Orit Kogan','Ribakov'],[leaf('2 children','(names not','recorded)')])])])),
-  n('fanya',p('fanya',['Fanya'],[p('marina',['Marina','+ Eliya'],[leaf('Irina','Kvaktun'),leaf('Yaakov')]),leaf('Eliya'),p('galina',['Galina','Libenson'],[p('katerina',['Katerina','Ilina Khaitov'],[leaf('1 daughter','(name not','recorded)')])])]))
+const lea=n('lea',p('leadaughter',[['Lea','Shubin~'],'1949 to now','+ Mikhail Shubin'],[n('hani',p('hana',[['Hana Kuna','Shubin~'],'1988 to now'],[leaf('2 children','(names not','recorded)')]))]));
+const family=n('david-and-hana',p('dh',[['David and Hana','Pukshansky'],'died 1930 to 1939'],[
+ n('fruma',p('fruma',[['Fruma','Kvaktun~'],'+ Haim','Kvaktun'],[
+  n('roza-fruma',p('roza',[['Roza','Kvaktun~'],'+ Pasov'],[p('roma',[['Roma','Pasov']],[leaf('2 children','(names not','recorded)')]),p('dora',[['Dora','Pasov~']],[leaf('1 son','(name not','recorded)')])])),
+  n('salomon',p('salomon',[['Salomon','Kvaktun'],'+ Mira','Shaikevich,','then Nusya'],[leaf(['Marik','Kvaktun']),p('nella',[['Nella','Kvaktun~']],[leaf('Children','(names not','recorded)')]),p('rima',[['Rima','Kvaktun~'],'+ Misha','Rybakov'],[n('olga',leaf(['Olga','Rybakov~'])),p('orit',[['Orit Kogan','Ribakov~']],[leaf('2 children','(names not','recorded)')])])])),
+  n('fanya',p('fanya',[['Fanya','Kvaktun~']],[p('marina',['Marina','+ Eliya'],[leaf(['Irina','Kvaktun~']),leaf('Yaakov')]),leaf('Eliya'),p('galina',[['Galina','Libenson~']],[p('katerina',[['Katerina','Ilina Khaitov~']],[leaf('1 daughter','(name not','recorded)')])])]))
  ])),
- n('berta',p('berta',['Berta','+ husband,','name unknown'])),
- n('efraim',p('efraim',['Efraim','+ Genia'],[
-  n('sonia',leaf('Sonia')),n('moshe-pukshansky',leaf('Moshe')),
-  n('boris-pukshansky',p('boris',['Boris','+ Sara','Sheikhet'],[p('mikhail',['Mikhail'],[leaf('Alexander'),leaf('Anna')])])),
-  n('yaakov-pukshansky',p('yaakov',['Yaakov'],[leaf('Genye')]))
+ n('berta',p('berta',[['Berta','Pukshansky~'],'+ husband,','name unknown'])),
+ n('efraim',p('efraim',[['Efraim','Pukshansky'],'+ Genia','Pukshansky~'],[
+  n('sonia',leaf(['Sonia','Pukshansky~'])),n('moshe-pukshansky',leaf(['Moshe','Pukshansky'])),
+  n('boris-pukshansky',p('boris',[['Boris','Pukshansky'],'+ Sara','Sheikhet'],[p('mikhail',[['Mikhail','Pukshansky']],[leaf(['Alexander','Pukshansky']),leaf(['Anna','Pukshansky~'])])])),
+  n('yaakov-pukshansky',p('yaakov',[['Yaakov','Pukshansky']],[leaf(['Genye','Pukshansky~'])]))
  ])),
- n('rachel',p('rachel',['Rachel','+ Moshe','Shalit'],[n('mulya',leaf('Mulya','(stepson)')),n('pila',leaf('Pila','(stepdaughter)'))])),
- n('zusya',p('zusya',['Zusya','+ Gitl','Prupis'],[
-  n('roza-zusya',p('rozaz',['Roza','killed 1941'],[n('roza-baby',leaf('Baby','killed 1941'))])),
-  n('tema',p('tema',['Tema'],[p('galya',['Galya'],[p('annak',['Anna','Kolomeytseva'],[leaf('2 children','(names not','recorded)')])])])),
-  n('iser',p('iser',['Iser','(Yissachar)'],[leaf('Leonid','Pukshansky'),leaf('Sasha')]))
+ n('rachel',p('rachel',[['Rachel','Shalit~'],'+ Moshe','Shalit'],[n('mulya',leaf(['Mulya','Shalit'],'(stepson)')),n('pila',leaf(['Pila','Shalit~'],'(stepdaughter)'))])),
+ n('zusya',p('zusya',[['Zusya','Pukshansky'],'+ Gitl','Prupis'],[
+  n('roza-zusya',p('rozaz',[['Roza','Pukshansky~'],'killed 1941'],[n('roza-baby',leaf('Baby','killed 1941'))])),
+  n('tema',p('tema',[['Tema','Pukshansky~']],[p('galya',['Galya'],[p('annak',[['Anna','Kolomeytseva']],[leaf('2 children','(names not','recorded)')])])])),
+  n('iser',p('iser',[['Iser','Pukshansky'],'(Yissachar)'],[leaf(['Leonid','Pukshansky']),leaf(['Sasha','Pukshansky'])]))
  ])),
- n('leah',p('leah',['Leah','1896 to 1941','+ Mendel Epstein,','son of Karpol'],[
-  n('boris-epshtein',leaf('Boris')),n('yitzhak',leaf('Yitzhak')),n('david-epshtein',leaf('David')),
-  n('zalman',p('zalman',['Zalman','1923 to 2011','+ Kuna']))
+ n('leah',p('leah',[['Leah','Epstein~'],'1896 to 1941','+ Mendel','Epstein'],[
+  n('boris-epshtein',leaf(['Boris','Epstein'],'1921 to 1942')),n('yitzhak',leaf(['Yitzhak','Epstein'],'1927 to 1941')),n('david-epshtein',leaf(['David','Epstein'],'1937 to 1941')),
+  n('zalman',p('zalman',[['Zalman','Epstein'],'1923 to 2011','+ Kuna','Epstein~']))
  ])),
- n('shifra',p('shifra',['Shifra','c. 1892 to 1969','+ Shokhor Tsyvin,','son of Afroim'],[n('kuna',p('kuna',['Kuna','1928 to 1986','+ Zalman']))]))
+ n('shifra',p('shifra',[['Shifra','Tsyvin~'],'c. 1892 to 1969','+ Shokhor','Tsyvin'],[n('kuna',p('kuna',[['Kuna','Epstein~'],'1928 to 1986','+ Zalman','Epstein']))]))
 ]));
 const FACES={dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
 const BY_PAGE={'boris-epshtein.html':['boris'],'yitzhak.html':['yitzhak'],'david-epshtein.html':['dodik']};
@@ -42,10 +42,10 @@ const button=(key,label,cx,y)=>`<g class="btn" role="button" tabindex="0" aria-l
 let rootX=0;
 function render(){
  const offset=16;
- const rowY=d=>offset+(d===0?0:d===1?128+F:280+2*F+(d-2)*(130+F));
+ const rowY=d=>offset+(d===0?0:d===1?128+F:280+2*F+(d-2)*(160+F));
  const boxes=[],lines=[];let bottom=0;
  function walk(node,left,depth){
-  const span=widthOf(node),w=depth===0?170:W,h=(depth===1?118:98)+F,cx=left+(span+padOf(node))/2,y=rowY(depth);
+  const span=widthOf(node),w=depth===0?170:W,h=(depth?128:98)+F,cx=left+(span+padOf(node))/2,y=rowY(depth);
   boxes.push({node,x:cx-w/2,y,w,h});bottom=Math.max(bottom,y+h);
   let at=left+padOf(node);
   const c=shownKids(node).map(k=>{const r=walk(k,at,depth+1);at+=widthOf(k);return r;});
@@ -62,18 +62,19 @@ function render(){
  const right=Math.max(...boxes.map(b=>b.x+b.w));
  const width=Math.max(widthOf(family)+32,right+16),height=bottom+16;
  let s=`<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="display:block;margin:auto;max-width:none" font-size="11" text-anchor="middle"><path d="${lines.join('')}" fill="none" stroke="#c9cac4" stroke-width="1.5"/>`;
- const SP={fruma:{1:'haim',2:'haim'},roza:{1:'pasov'},salomon:{1:'mira',2:'nusya'},berta:{1:'berta-husband',2:'berta-husband'},efraim:{1:'genia'},boris:{1:'sara',2:'sara'},rachel:{1:'moshe-shalit',2:'moshe-shalit'},zusya:{1:'gitl',2:'gitl'},leah:{2:'mendel',3:'mendel'},zalman:{2:'kuna'},shifra:{2:'shokhor',3:'shokhor'},kuna:{2:'zalman'}};
+ const SP={fruma:['haim',2,3],roza:['pasov',2],berta:['berta-husband',2,3],efraim:['genia',2,3],boris:['sara',2,3],rachel:['moshe-shalit',2,3],zusya:['gitl',2,3],leah:['mendel',3,4],zalman:['kuna',3,4],shifra:['shokhor',3,4],kuna:['zalman',3,4]};
+ const spouse=(id,j)=>id==='salomon'?(j===2||j===3?'mira':j===4?'nusya':''):SP[id]&&SP[id].indexOf(j)>0?SP[id][0]:'';
  for(const {node,x,y,w,h} of boxes){
   s+=link(node.href,`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${node.id==='dh'?'#17181c':'#fff'}" stroke="${node.id==='dh'?'#17181c':'#e0e0da'}"/>`);
   const f=facesOf(node),dark=node.id==='dh';
   if(!f.length&&!/^(\d|Children)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="face-${name}.jpg?v=83ff984d" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="face-${name}.jpg?v=6010b1f8" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
-   const sp=(SP[node.id]||{})[j],href=sp?sp+'.html':node.href,blue=href&&(sp||!j);
-   let el=text(x+w/2,y+18+F+j*15,l,j?11:12.5,j?400:600,dark?(j?'#c5c7d0':'#fff'):blue?'#2546c7':j?'#5d606b':'#17181c');
+   const sp=spouse(node.id,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
+   let el=text(x+w/2,y+18+F+j*15,l,name?12.5:11,name?600:400,dark?(name?'#fff':'#c5c7d0'):blue?'#2546c7':name?'#17181c':'#5d606b');
    s+=link(href,el);
   });
   if(node.id!=='dh'&&(node.kids.length||node.id==='zalman'||node.id==='kuna'))s+=button(keyOf(node),open.has(keyOf(node))?'Collapse':'Expand',x+w/2,y+h-26);
