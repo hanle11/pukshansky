@@ -64,3 +64,7 @@ html[lang=he] .tree svg text{direction:rtl}
 @media (max-width:700px){header .wrap{position:relative}header .wrap .brand{max-width:calc(100% - 76px)}header .wrap .langs{position:absolute;top:10px;inset-inline-end:16px;margin:0}header .wrap nav{width:100%}}
 .hero .lead.pair a{display:flex;gap:12px}.hero .lead.pair img{flex:1;min-width:0;width:50%;height:auto;aspect-ratio:7/10;object-fit:cover}
 bdi{white-space:nowrap}
+
+.contact .alt{font-size:14px;margin-top:10px}.contact .alt a{background:none;color:#fff;padding:0;border-radius:0;text-decoration:underline;font-weight:500}
+.swipe-hint{display:none;text-align:center;color:#5d606b;font-size:14px;margin:0 0 8px}
+@media (max-width:760px){.swipe-hint{display:block}}
