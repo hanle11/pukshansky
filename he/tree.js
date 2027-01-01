@@ -27,6 +27,7 @@ const family=n('david-and-hana',p('dh',[['דוד וחנה','פוקשנסקי'],'
   n('boris-epshtein',leaf(['בוריס','אפשטיין'],'1921–1942')),n('yitzhak',leaf(['יצחק','אפשטיין'],'1927–1941')),n('david-epshtein',leaf(['דוד','אפשטיין'],'1937–1941'))
  ]))
 ]));
+const before=[['נוטא פוקשנסקי','אביו של זוסיא'],['זוסיא פוקשנסקי','בערך 1773–1835'],['אפרויים פוקשנסקי','נולד בערך ב־1808']].map(l=>[...l,'(קרוב לוודאי)']);
 const FACES={efraim:['efraim'],mikhail:['mikhail'],galina:['galina'],dora:['dora'],leonid:['leonid'],sasha:['sasha'],marik:['marik'],rima:['rima'],dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra','shokhor'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
 const BY_PAGE={'boris-epshtein.html':['boris'],'yitzhak.html':['yitzhak'],'david-epshtein.html':['dodik'],'berta.html':['berta'],'nella.html':['nella'],'roza-fruma.html':['rozaf'],'salomon.html':['salomon'],'fanya.html':['fanya'],'mulya.html':['mulya'],'boris-pukshansky.html':['borisp'],'moshe-pukshansky.html':['moshe'],'roma.html':['roma'],'iser.html':['iser'],'sonia.html':['sonia'],'tema.html':['tema'],'yaakov-pukshansky.html':['yaakov']};
 const facesOf=d=>FACES[d.id]||BY_PAGE[d.href]||[];
@@ -42,7 +43,7 @@ const outside=(href,inner)=>`<a href="${href}">${inner}</a>`; // full addresses,
 const button=(key,label,cx,y)=>`<g class="btn" role="button" tabindex="0" aria-label="${label}" data-key="${key}"><rect x="${cx-44}" y="${y}" width="88" height="20" rx="10" fill="#fff" stroke="#2546c7"/>${text(cx,y+14,label,11,600,'#2546c7')}</g>`;
 let rootX=0;
 function render(){
- const offset=16;
+ const AH=60,AG=24,offset=16+before.length*(AH+AG);
  const rowY=d=>offset+(d===0?0:d===1?128+F:280+2*F+(d-2)*(160+F));
  const boxes=[],lines=[];let bottom=0;
  function walk(node,left,depth){
@@ -63,6 +64,9 @@ function render(){
  const right=Math.max(...boxes.map(b=>b.x+b.w));
  const width=Math.max(widthOf(family)+32,right+16),height=bottom+16;
  let s=`<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="display:block;margin:auto;max-width:none" font-size="11" text-anchor="middle"><path d="${lines.join('')}" fill="none" stroke="#c9cac4" stroke-width="1.5"/>`;
+ // The generations before David, found in the revision lists; dashed because the link is very likely, not proven.
+ before.forEach((l,i)=>{const y=16+i*(AH+AG);
+  s+=link('david-and-hana.html#family-before-david',`<rect x="${rootX-85}" y="${y}" width="170" height="${AH}" rx="14" fill="#fff" stroke="#9a9ca6" stroke-dasharray="5 4"/>${text(rootX,y+20,l[0],12.5,600,'#2546c7')}${text(rootX,y+36,l[1],11,400,'#5d606b')}${text(rootX,y+50,l[2],11,400,'#5d606b')}`)+`<path d="M${rootX} ${y+AH}V${y+AH+AG}" fill="none" stroke="#9a9ca6" stroke-width="1.5" stroke-dasharray="5 4"/>`;});
  const SP={fruma:['haim',2,3],roza:['pasov',3,4],berta:['berta-husband',2,3],efraim:['genia',2,3],boris:['sara',2,3],rachel:['moshe-shalit',2,3],zusya:['gitl',2,3],leah:['mendel',3,4],zalman:['kuna',3,4],shifra:['shokhor',3,4],kuna:['zalman',3,4],leadaughter:['https://hanle11.github.io/shubin/he/menachem-mendel',3,4]};
  const spouse=(node,j)=>{const id=node.id;if(id==='salomon')return j===3||j===4?'mira':j===5?'nusya':'';if(!SP[id])return '';const k=node.lines.findIndex((l,i)=>i>=node.names&&/^\+/.test(l));return k>=0&&j>=k&&j<=k+(id==='leadaughter'?2:1)?SP[id][0]:'';};
  for(const {node,x,y,w,h} of boxes){
@@ -73,7 +77,7 @@ function render(){
   if(!f.length&&!/^(\d|ילדים)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=dbc44c88" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=0f7d3214" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
