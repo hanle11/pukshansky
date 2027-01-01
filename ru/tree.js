@@ -13,7 +13,7 @@ const family=n('david-and-hana',p('dh',[['Давид и Хана','Пукшан�
  n('efraim',p('efraim',[['Эфраим','Пукшанский'],'1884–1942','+ Геня','Пукшанская'],[
   n('sonia',leaf(['Соня','Пукшанская'],'1920–1942')),n('moshe-pukshansky',leaf(['Михаил','Пукшанский'],'1921/1922–1941')),
   n('boris-pukshansky',p('boris',[['Борис','Пукшанский'],'1924–2007','+ Сара','Шейхет'],[n('mikhail',p('mikhail',[['Михаил','Пукшанский'],'род. 1952'],[leaf(['Александр','Пукшанский'],'род. 1982'),leaf(['Анна','Пукшанская'],'род. 1990')]))])),
-  n('yaakov-pukshansky',p('yaakov',[['Яков','Пукшанский'],'род. 1928/1929'],[leaf(['Геня','Пукшанская'])]))
+  n('yaakov-pukshansky',p('yaakov',[['Яков','Пукшанский'],'1928–2016'],[leaf(['Геня','Пукшанская'])]))
  ])),
  n('rachel',p('rachel',[['Рахиль','Шалит'],'убита в 1941','+ Моше','Шалит'],[n('mulya',leaf(['Муля','Шалит'],'(пасынок)','1921–1945'))])),
  n('zusya',p('zusya',[['Зуся','Пукшанский'],'ум. 1941','+ Гитл','Прупис'],[
@@ -21,11 +21,11 @@ const family=n('david-and-hana',p('dh',[['Давид и Хана','Пукшан�
   n('tema',p('tema',[['Тема','Пукшанская']],[p('galya',['Галя'],[p('annak',[['Анна','Коломейцева']],[leaf('2 ребёнка','(не публикуются)')])])])),
   n('iser',p('iser',[['Исер','Пукшанский'],'(Иссахар)','род. 1924'],[n('leonid',p('leonid',[['Леонид','Пукшанский']])),n('sasha',p('sasha',[['Саша','Пукшанский']]))]))
  ])),
+ n('shifra',p('shifra',[['Шифра','Цывина'],'1891–1969','+ Шохор','Цывин'],[n('kuna',p('kuna',[['Куна','Эпштейн'],'1928–1986','+ Залман','Эпштейн']))])),
  n('leah',p('leah',[['Лея','Эпштейн'],'1896–1941','+ Мендель','Эпштейн'],[
-  n('boris-epshtein',leaf(['Борис','Эпштейн'],'1921–1942')),n('yitzhak',leaf(['Ицхак','Эпштейн'],'1927–1941')),n('david-epshtein',leaf(['Давид','Эпштейн'],'1937–1941')),
-  n('zalman',p('zalman',[['Залман','Эпштейн'],'1923–2011','+ Куна','Эпштейн']))
- ])),
- n('shifra',p('shifra',[['Шифра','Цывина'],'ок. 1892–1969','+ Шохор','Цывин'],[n('kuna',p('kuna',[['Куна','Эпштейн'],'1928–1986','+ Залман','Эпштейн']))]))
+  n('zalman',p('zalman',[['Залман','Эпштейн'],'1923–2011','+ Куна','Эпштейн'])),
+  n('boris-epshtein',leaf(['Борис','Эпштейн'],'1921–1942')),n('yitzhak',leaf(['Ицхак','Эпштейн'],'1927–1941')),n('david-epshtein',leaf(['Давид','Эпштейн'],'1937–1941'))
+ ]))
 ]));
 const FACES={efraim:['efraim'],mikhail:['mikhail'],galina:['galina'],dora:['dora'],leonid:['leonid'],sasha:['sasha'],marik:['marik'],rima:['rima'],dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra','shokhor'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
 const BY_PAGE={'boris-epshtein.html':['boris'],'yitzhak.html':['yitzhak'],'david-epshtein.html':['dodik'],'berta.html':['berta'],'nella.html':['nella'],'roza-fruma.html':['rozaf'],'salomon.html':['salomon'],'fanya.html':['fanya'],'mulya.html':['mulya'],'boris-pukshansky.html':['borisp'],'moshe-pukshansky.html':['moshe'],'roma.html':['roma'],'iser.html':['iser'],'sonia.html':['sonia'],'tema.html':['tema'],'yaakov-pukshansky.html':['yaakov']};
@@ -34,7 +34,7 @@ const F=44,W=112,S=122,box=document.getElementById('treebox');
 const open=new Set(['dh']);
 const keyOf=d=>(d.id==='zalman'||d.id==='kuna')?'lea':(d.id==='leah'||d.id==='shifra')?'couple':d.id;
 const shownKids=d=>open.has(keyOf(d))?d.kids:[];
-const padOf=d=>d.id==='shifra'&&open.has('couple')?40:0;
+const padOf=d=>d.id==='leah'&&open.has('couple')?40:0;
 const widthOf=d=>{const k=shownKids(d);return k.length?k.reduce((s,x)=>s+widthOf(x),padOf(d)):S;};
 const text=(x,y,t,size=11,weight=400,fill='#666')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}">${t}</text>`;
 const link=(href,inner)=>href?`<a href="${href}">${inner}</a>`:inner;
@@ -56,8 +56,8 @@ function render(){
  }
  rootX=walk(family,16,0);
  const z=boxes.find(b=>b.node.id==='zalman'),k=boxes.find(b=>b.node.id==='kuna');
- if(z&&k){const from=z.x+z.w,mid=(from+k.x)/2,level=z.y+40+F;
-  lines.push(`M${from} ${level}H${k.x}`);
+ if(z&&k){const L=z.x<k.x?z:k,Rb=z.x<k.x?k:z,from=L.x+L.w,mid=(from+Rb.x)/2,level=z.y+40+F;
+  lines.push(`M${from} ${level}H${Rb.x}`);
   if(open.has('lea')){lines.push(`M${mid} ${level}V${rowY(3)}`);walk(lea,mid-widthOf(lea)/2,3);}}
  const right=Math.max(...boxes.map(b=>b.x+b.w));
  const width=Math.max(widthOf(family)+32,right+16),height=bottom+16;
@@ -72,7 +72,7 @@ function render(){
   if(!f.length&&!/^(\d|Дети)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=071fa750" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=ef4162ca" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
