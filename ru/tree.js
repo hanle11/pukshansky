@@ -10,14 +10,14 @@ const family=n('david-and-hana',p('dh',[['Давид и Хана','Пукшан�
   n('fanya',p('fanya',[['Фаня','Квактун']],[p('marina',['Марина','+ Элия'],[leaf(['Ирина','Квактун']),leaf('Яков')]),leaf('Элия'),n('galina',p('galina',[['Галина','Либенсон']],[p('katerina',[['Катерина','Ильина Хаитова']],[leaf('1 дочь','(не публикуются)')])]))]))
  ])),
  n('berta',p('berta',[['Берта','Пукшанская'],'ум. после войны','+ муж,','имя неизвестно'])),
- n('efraim',p('efraim',[['Эфраим','Пукшанский'],'1884–1942','+ Гения','Пукшанская'],[
+ n('efraim',p('efraim',[['Эфраим','Пукшанский'],'1884–1942','+ Геня','Пукшанская'],[
   n('sonia',leaf(['Соня','Пукшанская'],'1920–1942')),n('moshe-pukshansky',leaf(['Михаил','Пукшанский'],'1921/1922–1941')),
   n('boris-pukshansky',p('boris',[['Борис','Пукшанский'],'1924–2007','+ Сара','Шейхет'],[n('mikhail',p('mikhail',[['Михаил','Пукшанский'],'род. 1952'],[leaf(['Александр','Пукшанский'],'род. 1982'),leaf(['Анна','Пукшанская'],'род. 1990')]))])),
   n('yaakov-pukshansky',p('yaakov',[['Яков','Пукшанский'],'род. 1928/1929'],[leaf(['Геня','Пукшанская'])]))
  ])),
- n('rachel',p('rachel',[['Рахиль','Шалит'],'ум. 1941','+ Моше','Шалит'],[n('mulya',leaf(['Муля','Шалит'],'(пасынок)','1921–1945'))])),
+ n('rachel',p('rachel',[['Рахиль','Шалит'],'убита в 1941','+ Моше','Шалит'],[n('mulya',leaf(['Муля','Шалит'],'(пасынок)','1921–1945'))])),
  n('zusya',p('zusya',[['Зуся','Пукшанский'],'ум. 1941','+ Гитл','Прупис'],[
-  n('roza-zusya',p('rozaz',[['Роза','Пукшанская'],'убиты в 1941'],[n('roza-baby',leaf('Младенец','убиты в 1941'))])),
+  n('roza-zusya',p('rozaz',[['Роза','Пукшанская'],'убита в 1941'],[n('roza-baby',leaf('Младенец','убит в 1941'))])),
   n('tema',p('tema',[['Тема','Пукшанская']],[p('galya',['Галя'],[p('annak',[['Анна','Коломейцева']],[leaf('2 ребёнка','(не публикуются)')])])])),
   n('iser',p('iser',[['Исер','Пукшанский'],'(Иссахар)','род. 1924'],[n('leonid',p('leonid',[['Леонид','Пукшанский']])),n('sasha',p('sasha',[['Саша','Пукшанский']]))]))
  ])),
@@ -72,7 +72,7 @@ function render(){
   if(!f.length&&!/^(\d|Дети)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=bf52e325" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=57782f54" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
