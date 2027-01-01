@@ -2,7 +2,7 @@
 const p=(id,lines,kids=[])=>({id,names:Array.isArray(lines[0])?lines[0].length:1,lines:lines.flat().map(l=>l.replace('~','')),kids});
 const leaf=(...lines)=>p('',lines);
 const n=(href,node)=>(node.href=href+'.html',node);
-const lea=n('lea',p('leadaughter',[['לאה','שובין'],'1949 – היום','+ מיכאיל שובין'],[n('hani',p('hana',[['חנה קונה','שובין'],'1988 – היום'],[leaf('2 ילדים','(מטעמי פרטיות)')]))]));
+const lea=n('lea',p('leadaughter',[['לאה','שובין'],'1949 – היום','+ מנחם','מנדל (מיכאיל)','שובין'],[n('hani',p('hana',[['חנה קונה','שובין'],'1988 – היום'],[leaf('2 ילדים','(מטעמי פרטיות)')]))]));
 const family=n('david-and-hana',p('dh',[['דוד וחנה','פוקשנסקי'],'נפטרו 1930–1939'],[
  n('fruma',p('fruma',[['פרומה','קווקטון'],'1877–1940','+ חיים','קווקטון'],[
   n('roza-fruma',p('roza',[['רוזה','קווקטון'],'1908–1984','+ שמשון','פאסוב'],[n('roma',p('roma',[['רומה','פאסוב']],[leaf('2 ילדים','(מטעמי פרטיות)')])),p('dora',[['דורה','קלז׳נובה']],[leaf('בן אחד','(מטעמי פרטיות)')])])),
@@ -38,6 +38,7 @@ const padOf=d=>d.id==='leah'&&open.has('couple')?40:0;
 const widthOf=d=>{const k=shownKids(d);return k.length?k.reduce((s,x)=>s+widthOf(x),padOf(d)):S;};
 const text=(x,y,t,size=11,weight=400,fill='#666')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}">${t}</text>`;
 const link=(href,inner)=>href?`<a href="${href}">${inner}</a>`:inner;
+const outside=(href,inner)=>`<a href="${href}">${inner}</a>`; // full addresses, on another site
 const button=(key,label,cx,y)=>`<g class="btn" role="button" tabindex="0" aria-label="${label}" data-key="${key}"><rect x="${cx-44}" y="${y}" width="88" height="20" rx="10" fill="#fff" stroke="#2546c7"/>${text(cx,y+14,label,11,600,'#2546c7')}</g>`;
 let rootX=0;
 function render(){
@@ -62,8 +63,8 @@ function render(){
  const right=Math.max(...boxes.map(b=>b.x+b.w));
  const width=Math.max(widthOf(family)+32,right+16),height=bottom+16;
  let s=`<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="display:block;margin:auto;max-width:none" font-size="11" text-anchor="middle"><path d="${lines.join('')}" fill="none" stroke="#c9cac4" stroke-width="1.5"/>`;
- const SP={fruma:['haim',2,3],roza:['pasov',3,4],berta:['berta-husband',2,3],efraim:['genia',2,3],boris:['sara',2,3],rachel:['moshe-shalit',2,3],zusya:['gitl',2,3],leah:['mendel',3,4],zalman:['kuna',3,4],shifra:['shokhor',3,4],kuna:['zalman',3,4]};
- const spouse=(node,j)=>{const id=node.id;if(id==='salomon')return j===3||j===4?'mira':j===5?'nusya':'';if(!SP[id])return '';const k=node.lines.findIndex((l,i)=>i>=node.names&&/^\+/.test(l));return k>=0&&(j===k||j===k+1)?SP[id][0]:'';};
+ const SP={fruma:['haim',2,3],roza:['pasov',3,4],berta:['berta-husband',2,3],efraim:['genia',2,3],boris:['sara',2,3],rachel:['moshe-shalit',2,3],zusya:['gitl',2,3],leah:['mendel',3,4],zalman:['kuna',3,4],shifra:['shokhor',3,4],kuna:['zalman',3,4],leadaughter:['https://hanle11.github.io/shubin/he/menachem-mendel',3,4]};
+ const spouse=(node,j)=>{const id=node.id;if(id==='salomon')return j===3||j===4?'mira':j===5?'nusya':'';if(!SP[id])return '';const k=node.lines.findIndex((l,i)=>i>=node.names&&/^\+/.test(l));return k>=0&&j>=k&&j<=k+(id==='leadaughter'?2:1)?SP[id][0]:'';};
  for(const {node,x,y,w,h} of boxes){
   const exp=node.id!=='dh'&&(node.kids.length||node.id==='zalman'||node.id==='kuna');
   const bg=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${node.id==='dh'?'#17181c':'#fff'}" stroke="${node.id==='dh'?'#17181c':'#e0e0da'}"/>`;
@@ -72,12 +73,12 @@ function render(){
   if(!f.length&&!/^(\d|ילדים)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=ef4162ca" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=31fef28d" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
    let el=text(x+w/2,y+18+F+j*15,l,name?12.5:11,name?600:400,dark?(name?'#fff':'#c5c7d0'):blue?'#2546c7':name?'#17181c':'#5d606b');
-   s+=blue||!exp?link(href,el):`<g data-flip="${keyOf(node)}" style="cursor:pointer">${el}</g>`;
+   s+=/^https:/.test(href)?outside(href,el):blue||!exp?link(href,el):`<g data-flip="${keyOf(node)}" style="cursor:pointer">${el}</g>`;
   });
   if(node.id!=='dh'&&(node.kids.length||node.id==='zalman'||node.id==='kuna'))s+=button(keyOf(node),open.has(keyOf(node))?'כיווץ':'הרחבה',x+w/2,y+h-26);
  }
