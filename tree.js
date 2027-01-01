@@ -7,7 +7,7 @@ const family=n('david-and-hana',p('dh',[['David and Hana','Pukshansky'],'died 19
  n('fruma',p('fruma',[['Fruma','Kvaktun~'],'1877 to 1940','+ Haim','Kvaktun'],[
   n('roza-fruma',p('roza',[['Roza','Passova'],'1908 to 1984','+ Shimshon','Passov'],[n('roma',p('roma',[['Roma','Passov']],[leaf('2 children','(kept private)')])),p('dora',[['Dora','Kalzhanova~']],[leaf('1 son','(kept private)')])])),
   n('salomon',p('salomon',[['Solomon','Kvaktun'],'1910 to 1972','+ Mira','Kvaktun,','then Nusya'],[n('marik',p('marik',[['Mark (Marik)','Kvaktun']])),n('nella',p('nella',[['Nella','Kvaktun~']],[leaf('Children','(kept private)')])),n('rima',p('rima',[['Rima','Kvaktun~'],'+ Misha','Rybakov'],[n('olga',leaf(['Olga','Rybakov~'])),p('orit',[['Orit Kogan','Ribakov~']],[leaf('2 children','(kept private)')])]))])),
-  n('fanya',p('fanya',[['Fanya','Kvaktun~']],[p('marina',['Marina','+ Eliya'],[leaf(['Irina','Kvaktun~']),leaf('Yaakov')]),leaf('Eliya'),n('galina',p('galina',[['Galina','Libenson~']],[p('katerina',[['Katerina','Ilina Khaitov~']],[leaf('1 daughter','(kept private)')])]))]))
+  n('fanya',p('fanya',[['Fanya','Kvaktun~']],[p('marina',['Marina','+ Eliya'],[p('irina',[['Irina','Kvaktun~']],[leaf('1 daughter','(kept private)')]),leaf('Yaakov')]),leaf('Eliya'),n('galina',p('galina',[['Galina','Libenson~']],[p('katerina',[['Katerina','Ilina Khaitov~']],[leaf('1 daughter','(kept private)')])]))]))
  ])),
  n('berta',p('berta',[['Berta','Pukshansky~'],'died after the war','+ husband,','name unknown'])),
  n('efraim',p('efraim',[['Efraim','(Afroim)','Pukshansky'],'1884 to 1942','+ Genia','Pukshansky~'],[
@@ -28,7 +28,7 @@ const family=n('david-and-hana',p('dh',[['David and Hana','Pukshansky'],'died 19
  ]))
 ]));
 const before=[['Nota Pukshansky','Zusya’s father'],['Zusya Pukshansky','about 1773 to 1835'],['Afroim Pukshansky','born about 1808']].map(l=>[...l,'(very likely)']);
-const FACES={efraim:['efraim'],mikhail:['mikhail'],galina:['galina'],dora:['dora'],leonid:['leonid'],sasha:['sasha'],marik:['marik'],rima:['rima'],dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra','shokhor'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
+const FACES={efraim:['efraim'],mikhail:['mikhail'],galina:['galina'],irina:['irina'],dora:['dora'],leonid:['leonid'],sasha:['sasha'],marik:['marik'],rima:['rima'],dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra','shokhor'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
 const BY_PAGE={'boris-epshtein.html':['boris'],'yitzhak.html':['yitzhak'],'david-epshtein.html':['dodik'],'berta.html':['berta'],'nella.html':['nella'],'roza-fruma.html':['rozaf'],'salomon.html':['salomon'],'fanya.html':['fanya'],'mulya.html':['mulya'],'boris-pukshansky.html':['borisp'],'moshe-pukshansky.html':['moshe'],'roma.html':['roma'],'iser.html':['iser'],'sonia.html':['sonia'],'tema.html':['tema'],'yaakov-pukshansky.html':['yaakov']};
 const facesOf=d=>FACES[d.id]||BY_PAGE[d.href]||[];
 const F=44,W=112,S=122,box=document.getElementById('treebox');
@@ -77,7 +77,7 @@ function render(){
   if(!f.length&&!/^(\d|Children)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="photos/face-${name}.jpg?v=0f7d3214" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="photos/face-${name}.jpg?v=34f00453" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
