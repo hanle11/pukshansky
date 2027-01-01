@@ -1,5 +1,5 @@
 (function(){
-var as=[].slice.call(document.querySelectorAll('figure.lead a, .gallery a')).filter(function(a){return /\.jpe?g$/i.test(a.getAttribute('href'))});
+var as=[].slice.call(document.querySelectorAll('.gallery a')).filter(function(a){return /\.jpe?g$/i.test(a.getAttribute('href'))});
 if(!as.length)return;
 var rtl=(document.documentElement.getAttribute('dir')||'')==='rtl';
 var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
@@ -10,6 +10,8 @@ function show(k){i=(k+as.length)%as.length;var a=as[i],f=a.closest('figure'),c=f
 function open(k){if(!img.parentNode)lb.insertBefore(img,cap);show(k);lb.classList.add('on');document.body.style.overflow='hidden';}
 function close(){lb.classList.remove('on');document.body.style.overflow='';}
 as.forEach(function(a,k){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();open(k);});});
+// photos beside the text open the same photo in the gallery
+[].slice.call(document.querySelectorAll('figure.lead a, figure.beside a')).forEach(function(a){for(var k=0;k<as.length;k++)if(as[k].getAttribute('href')===a.getAttribute('href')){(function(k){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();open(k);});})(k);break;}});
 lb.querySelector('.close').onclick=close;
 lb.querySelector('.prev').onclick=function(e){e.stopPropagation();show(i+(rtl?1:-1));};
 lb.querySelector('.next').onclick=function(e){e.stopPropagation();show(i+(rtl?-1:1));};
