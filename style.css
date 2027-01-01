@@ -14,6 +14,7 @@ nav .pill:hover{color:#fff;background:#2546c7}
 .hero .wrap{padding-top:56px;padding-bottom:56px}
 .hero.has-photo .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .hero.has-photo:not(.home) .wrap{align-items:flex-start}
+.one{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start;margin:28px 0}.hero .one .lead{flex:0 0 250px;max-width:100%}.one .facts{flex:1 1 340px;margin:0}
 .hero .intro{flex:1 1 380px;min-width:0;font-size:1.1rem;color:#454852}.hero h1{color:#17181c}
 .hero .lead{flex:1 1 300px;max-width:420px}.hero .lead img{width:100%;border-radius:20px}
 .hero.home .lead{flex:1 1 480px;max-width:620px}
