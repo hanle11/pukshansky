@@ -7,7 +7,7 @@ const family=n('david-and-hana',p('dh',[['Давид и Хана','Пукшан�
  n('fruma',p('fruma',[['Фрума','Квактун'],'1877–1940','+ Хаим','Квактун'],[
   n('roza-fruma',p('roza',[['Роза','Пассова'],'1908–1984','+ Шимшон','Пассов'],[n('roma',p('roma',[['Рома','Пассов']],[leaf('2 ребёнка','(не публикуются)')])),n('dora',p('dora',[['Дора','Кальжанова'],'род. 1934'],[leaf('1 сын','(не публикуется)')]))])),
   n('salomon',p('salomon',[['Соломон','Квактун'],'1910–1972','+ Мира','Квактун,','затем Нуся'],[n('marik',p('marik',[['Марк (Марик)','Квактун']])),n('nella',p('nella',[['Нелла','Квактун'],'1940–2014'],[p('irina',[['Ирина','Квактун']],[leaf('1 дочь','(не публикуется)')]),leaf('Ещё 5 детей','(имена неизвестны)')])),n('rima',p('rima',[['Римма','Квактун'],'+ Миша','Рыбаков'],[n('olga',leaf(['Ольга','Рыбакова'])),p('orit',[['Орит Коган-','Рыбакова']],[leaf('2 ребёнка','(не публикуются)')])]))])),
-  n('fanya',p('fanya',[['Фаня','Квактун']],[p('marina',['Марина','+ Элия'],[leaf('Яков')]),leaf('Элия'),n('galina',p('galina',[['Галина','Либенсон']],[p('katerina',[['Катерина','Ильина Хаитова']],[leaf('1 дочь','(не публикуется)')])]))]))
+  n('fanya',p('fanya',[['Фаня','Квактун']],[n('marina',p('marina',[['Марина','Лившиц'],'+ Илья'],[leaf('Яков'),leaf('1 дочь','(имя неизвестно)')])),leaf('Илья'),n('galina',p('galina',[['Галина','Либенсон']],[p('katerina',[['Катерина','Ильина Хаитова']],[leaf('1 дочь','(не публикуется)')])]))]))
  ])),
  n('berta',p('berta',[['Берта','Пукшанская'],'ум. после войны','+ муж,','имя неизвестно'])),
  n('efraim',p('efraim',[['Эфраим','(Афроим)','Пукшанский'],'1884–1942','+ Геня','Пукшанская'],[
@@ -28,7 +28,7 @@ const family=n('david-and-hana',p('dh',[['Давид и Хана','Пукшан�
  ]))
 ]));
 const before=[['Нота Пукшанский','отец Зуси'],['Зуся Пукшанский','около 1773–1835'],['Афроим Пукшанский','родился около 1808']].map(l=>[...l,'(весьма вероятно)']);
-const FACES={efraim:['efraim'],mikhail:['mikhail'],galina:['galina'],irina:['irina'],dora:['dora'],leonid:['leonid'],sasha:['sasha'],marik:['marik'],rima:['rima'],dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra','shokhor'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
+const FACES={efraim:['efraim'],mikhail:['mikhail'],galina:['galina'],marina:['marina'],irina:['irina'],dora:['dora'],leonid:['leonid'],sasha:['sasha'],marik:['marik'],rima:['rima'],dh:['david','hana'],leah:['leah','mendel'],zalman:['zalman'],kuna:['kuna'],shifra:['shifra','shokhor'],rozaz:['roza'],leadaughter:['lea'],hana:['hani']};
 const BY_PAGE={'boris-epshtein.html':['boris'],'yitzhak.html':['yitzhak'],'david-epshtein.html':['dodik'],'berta.html':['berta'],'nella.html':['nella'],'roza-fruma.html':['rozaf'],'salomon.html':['salomon'],'fanya.html':['fanya'],'mulya.html':['mulya'],'boris-pukshansky.html':['borisp'],'moshe-pukshansky.html':['moshe'],'roma.html':['roma'],'iser.html':['iser'],'sonia.html':['sonia'],'tema.html':['tema'],'yaakov-pukshansky.html':['yaakov']};
 const facesOf=d=>FACES[d.id]||BY_PAGE[d.href]||[];
 const F=44,W=112,S=122,box=document.getElementById('treebox');
@@ -77,7 +77,7 @@ function render(){
   if(!f.length&&!/^(\d|Дети|1 дочь|1 сын|Ещё 5 детей)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=465c697e" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=9afb638f" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
