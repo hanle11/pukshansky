@@ -18,7 +18,7 @@ const family=n('david-and-hana',p('dh',[['דוד וחנה','פוקשנסקי'],'
  n('rachel',p('rachel',[['רחל (רוחל)','שליט'],'נרצחה ב-1941','+ משה','שליט'],[n('mulya',leaf(['שמואל (מוליה)','שליט'],'(בן חורג)','1921–1945'))])),
  n('zusya',p('zusya',[['זוסיא','פוקשנסקי'],'נפטר 1941','+ גיטל','פרופיס'],[
   n('roza-zusya',p('rozaz',[['רוזה','פוקשנסקי'],'נרצחה ב-1941'],[n('roza-baby',leaf('תינוק','נרצח ב-1941'))])),
-  n('tema',p('tema',[['תמה','פוקשנסקי']],[p('galya',['גליה'],[p('annak',[['אנה','קולומייצבה']],[leaf('2 ילדים','(מטעמי פרטיות)')])])])),
+  n('tema',p('tema',[['תסיה (תמה)','פוקשנסקי']],[p('galya',['גליה'],[p('annak',[['אנה','קולומייצבה']],[leaf('2 ילדים','(מטעמי פרטיות)')])])])),
   n('iser',p('iser',[['איסר','פוקשנסקי'],'(יששכר)','נולד 1924'],[n('leonid',p('leonid',[['ליאוניד','פוקשנסקי']])),n('sasha',p('sasha',[['סשה','פוקשנסקי']]))]))
  ])),
  n('shifra',p('shifra',[['שפרה','ציבין'],'1891–1969','+ שוחור','ציבין'],[n('kuna',p('kuna',[['קונה (קאניה)','אפשטיין'],'1928–1986','+ זלמן','אפשטיין']))])),
@@ -77,7 +77,7 @@ function render(){
   if(!f.length&&!/^(\d|ילדים|בת אחת|בן אחד|עוד 4 ילדים)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=8d701c60" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=712ef849" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
