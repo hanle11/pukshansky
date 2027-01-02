@@ -41,6 +41,7 @@ const text=(x,y,t,size=11,weight=400,fill='#666')=>`<text x="${x}" y="${y}" font
 const link=(href,inner)=>href?`<a href="${href}">${inner}</a>`:inner;
 const outside=(href,inner)=>`<a href="${href}">${inner}</a>`; // full addresses, on another site
 const button=(key,label,cx,y)=>`<g class="btn" role="button" tabindex="0" aria-label="${label}" data-key="${key}"><rect x="${cx-44}" y="${y}" width="88" height="20" rx="10" fill="#fff" stroke="#2546c7"/>${text(cx,y+14,label,11,600,'#2546c7')}</g>`;
+const RTL=document.documentElement.dir==='rtl'; // Hebrew reads right to left, so the whole tree is mirrored: the eldest child is on the right
 let rootX=0;
 function render(){
  const AH=60,AG=24,offset=16+before.length*(AH+AG);
@@ -63,7 +64,8 @@ function render(){
   if(open.has('lea')){lines.push(`M${mid} ${level}V${rowY(3)}`);walk(lea,mid-widthOf(lea)/2,3);}}
  const right=Math.max(...boxes.map(b=>b.x+b.w));
  const width=Math.max(widthOf(family)+32,right+16),height=bottom+16;
- let s=`<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="display:block;margin:auto;max-width:none" font-size="11" text-anchor="middle"><path d="${lines.join('')}" fill="none" stroke="#c9cac4" stroke-width="1.5"/>`;
+ if(RTL){boxes.forEach(b=>{b.x=width-b.x-b.w;});rootX=width-rootX;}
+ let s=`<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="display:block;margin:auto;max-width:none" font-size="11" text-anchor="middle"><path d="${lines.join('')}"${RTL?` transform="translate(${width} 0) scale(-1 1)"`:''} fill="none" stroke="#c9cac4" stroke-width="1.5"/>`;
  // The generations before David, found in the revision lists; dashed because the link is very likely, not proven.
  before.forEach((l,i)=>{const y=16+i*(AH+AG);
   s+=link('david-and-hana.html#family-before-david',`<rect x="${rootX-85}" y="${y}" width="170" height="${AH}" rx="14" fill="#fff" stroke="#9a9ca6" stroke-dasharray="5 4"/>${text(rootX,y+20,l[0],12.5,600,'#2546c7')}${text(rootX,y+36,l[1],11,400,'#5d606b')}${text(rootX,y+50,l[2],11,400,'#5d606b')}`)+`<path d="M${rootX} ${y+AH}V${y+AH+AG}" fill="none" stroke="#9a9ca6" stroke-width="1.5" stroke-dasharray="5 4"/>`;});
@@ -76,8 +78,8 @@ function render(){
   const f=facesOf(node),dark=node.id==='dh';
   if(!f.length&&!/^(\d|Дети|1 дочь|1 сын|Ещё 4 детей)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
-   const fx=x+w/2-(f.length*42-4)/2+i*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=712ef849" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   const fx=x+w/2-(f.length*42-4)/2+(RTL?f.length-1-i:i)*42,fy=y+8;
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=a1cbbbf4" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
