@@ -5,7 +5,7 @@ const n=(href,node)=>(node.href=href+'.html',node);
 const lea=n('lea',p('leadaughter',[['לאה','שובין'],'1949 – היום','+ מנחם','מנדל (מיכאיל)','שובין'],[n('hani',p('hana',[['חנה קונה','שובין'],'1988 – היום'],[leaf('2 ילדים','(מטעמי פרטיות)')]))]));
 const family=n('david-and-hana',p('dh',[['דוד וחנה','פוקשנסקי'],'נפטרו 1930–1939'],[
  n('fruma',p('fruma',[['פרומה','קווקטון'],'1877–1940','+ חיים','קווקטון'],[
-  n('roza-fruma',p('roza',[['רוזה','פאסוב'],'1908–1984','+ שמשון','פאסוב'],[n('roma',p('roma',[['רומה','פאסוב']],[leaf('2 ילדים','(מטעמי פרטיות)')])),n('dora',p('dora',[['דורה','קלז׳נובה'],'נולדה 1934'],[leaf('בן אחד','(מטעמי פרטיות)')]))])),
+  n('roza-fruma',p('roza',[['רוזה','פאסוב'],'1908–1984','+ שמשון','פאסוב'],[n('roma',p('roma',[['רומה','פאסוב'],'1928/1929–2021'],[leaf('2 ילדים','(מטעמי פרטיות)')])),n('dora',p('dora',[['דורה','קלז׳נובה'],'נולדה 1934'],[leaf('בן אחד','(מטעמי פרטיות)')]))])),
   n('salomon',p('salomon',[['סולומון','קווקטון'],'1910–1972','+ מירה','קווקטון,','ואז נוסיה'],[n('marik',p('marik',[['מרק (מריק)','קווקטון']])),n('nella',p('nella',[['נלה','קווקטון'],'1940–2013'],[p('irina',[['אירינה','קווקטון']],[leaf('בת אחת','(מטעמי פרטיות)')]),leaf(['וובה']),leaf('עוד 4 ילדים','(השמות לא ידועים)')])),n('rima',p('rima',[['רימה','קווקטון'],'+ מישה','ריבקוב'],[n('olga',leaf(['אולגה','ריבקוב'])),p('orit',[['אורית קוגן','ריבקוב']],[leaf('2 ילדים','(מטעמי פרטיות)')])]))])),
   n('fanya',p('fanya',[['פניה','קווקטון']],[n('marina',p('marina',[['מרינה','ליפשיץ'],'+ אליה'],[leaf('יעקב'),leaf('בת אחת','(השם לא ידוע)')])),leaf('אליה'),n('galina',p('galina',[['גלינה','ליבנזון']],[p('katerina',[['קטרינה','אילינה חאיטוב']],[leaf('בת אחת','(מטעמי פרטיות)')])]))]))
  ])),
@@ -79,7 +79,7 @@ function render(){
   if(!f.length&&!/^(\d|ילדים|בת אחת|בן אחד|עוד 4 ילדים)/.test(node.lines[0]))s+=link(node.href,`<circle cx="${x+w/2}" cy="${y+27}" r="19" fill="#e9ecf8"/>${text(x+w/2,y+32,node.lines[0][0],14,600,'#2546c7')}`);
   f.forEach((name,i)=>{
    const fx=x+w/2-(f.length*42-4)/2+(RTL?f.length-1-i:i)*42,fy=y+8;
-   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=a1cbbbf4" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
+   s+=link(node.href,`<clipPath id="c-${name}"><circle cx="${fx+19}" cy="${fy+19}" r="19"/></clipPath><image href="../photos/face-${name}.jpg?v=d61970b7" x="${fx}" y="${fy}" width="38" height="38" clip-path="url(#c-${name})"/><circle cx="${fx+19}" cy="${fy+19}" r="19" fill="none" stroke="#e0e0da"/>`);
   });
   node.lines.forEach((l,j)=>{
    const sp=spouse(node,j),name=j<node.names,href=sp?sp+'.html':node.href,blue=href&&(sp||name);
